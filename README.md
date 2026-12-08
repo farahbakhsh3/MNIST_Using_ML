@@ -29,6 +29,14 @@ This notebook analyzes the MNIST dataset using various machine learning techniqu
 3. Open the notebook in Jupyter Notebook.
 4. Run the cells sequentially to perform the analysis.
 
+## Preprocessing and evaluation notes
+
+- **Prevent data leakage:** split the dataset before fitting any preprocessing step. Fit `MinMaxScaler` on the training features only, then use that fitted scaler to transform the test features. Do not fit a separate scaler on the test set.
+- **Keep inference consistent:** apply the same image shape, flattening order, pixel range, and fitted scaler used during training to every new image before calling a saved model.
+- **Use the test set only for final evaluation:** choose models and tune hyperparameters using training data (and a validation split or cross-validation). Repeatedly selecting models based on test-set results makes the reported test score optimistic.
+- **Make experiments reproducible:** record the Python and library versions, and set the random seeds supported by the libraries and estimators used in an experiment. Some operations may still be nondeterministic depending on the environment.
+- **Load saved artifacts safely:** only load `joblib` files from sources you trust. Loading an untrusted serialized file can execute arbitrary code.
+
 ## Results
 
 The notebook provides a detailed analysis of the MNIST dataset using various machine learning models. The performance metrics for each model are calculated and displayed. The trained models and scaler are saved to disk for future use.
